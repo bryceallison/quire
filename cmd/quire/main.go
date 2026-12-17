@@ -1,4 +1,4 @@
-// Command abk builds and edits M4B audiobooks.
+// Command quire builds and edits M4B audiobooks.
 package main
 
 import (

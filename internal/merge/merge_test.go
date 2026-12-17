@@ -107,7 +107,7 @@ func TestMergeEndToEnd(t *testing.T) {
 	// No leftover partial file next to the output.
 	entries, _ := os.ReadDir(filepath.Dir(plan.Output))
 	for _, e := range entries {
-		if strings.Contains(e.Name(), "abk-partial") {
+		if strings.Contains(e.Name(), "quire-partial") {
 			t.Errorf("leftover %s", e.Name())
 		}
 	}

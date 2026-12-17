@@ -241,7 +241,7 @@ func (p *Plan) PlaceholderFiles() Files {
 
 // WriteInputs writes the concat list and ffmetadata file to a new temp dir.
 func (p *Plan) WriteInputs() (Files, error) {
-	dir, err := os.MkdirTemp("", "abk-merge-")
+	dir, err := os.MkdirTemp("", "quire-merge-")
 	if err != nil {
 		return Files{}, err
 	}
@@ -270,7 +270,7 @@ func (p *Plan) WriteInputs() (Files, error) {
 	}
 	// Encode next to the final file, then rename, so a failed or interrupted
 	// run never leaves a half-written .m4b under the real name.
-	f.TempOutput = filepath.Join(filepath.Dir(p.Output), "."+filepath.Base(p.Output)+".abk-partial")
+	f.TempOutput = filepath.Join(filepath.Dir(p.Output), "."+filepath.Base(p.Output)+".quire-partial")
 	return f, nil
 }
 

@@ -1,11 +1,11 @@
 # quire
 
-`abk` is a small command-line tool for making M4B audiobooks. It is a lighter
+`quire` is a small command-line tool for making M4B audiobooks. It is a lighter
 alternative to [m4b-tool](https://github.com/sandreas/m4b-tool): one static Go
 binary that drives `ffmpeg` and `ffprobe`, with no PHP or other runtime.
 
 ```console
-$ abk merge "~/Rips/Ender's Game" --narrator "Stefan Rudnicki"
+$ quire merge "~/Rips/Ender's Game" --narrator "Stefan Rudnicki"
 Title:    Ender's Game
 Author:   Orson Scott Card
 Narrator: Stefan Rudnicki
@@ -39,26 +39,26 @@ You need `ffmpeg` and `ffprobe` on your `PATH`:
 brew install ffmpeg
 ```
 
-Then install `abk` with Go 1.23 or later:
+Then install `quire` with Go 1.23 or later:
 
 ```bash
-go install github.com/bryceallison/quire/cmd/abk@latest
+go install github.com/bryceallison/quire/cmd/quire@latest
 ```
 
 A Homebrew tap is planned:
 
 ```bash
-brew install bryceallison/tap/abk   # not published yet
+brew install bryceallison/tap/quire   # not published yet
 ```
 
 To build from source:
 
 ```bash
 git clone https://github.com/bryceallison/quire && cd quire
-make build   # static binary at bin/abk
+make build   # static binary at bin/quire
 ```
 
-## `abk merge <folder>`
+## `quire merge <folder>`
 
 Merges every audio file in a folder (m4a, mp3, flac, wav, aiff, ogg, opus…)
 into one AAC `.m4b` with a chapter per track. It was built for CDs ripped with
@@ -116,16 +116,16 @@ The file brand is set to `M4B `.
 
 ```bash
 # Preview without encoding
-abk merge ./book --dry-run
+quire merge ./book --dry-run
 
 # Narrator and a cover that isn't in the folder
-abk merge ./book --narrator "Andy Serkis" --cover ~/Downloads/hobbit.jpg
+quire merge ./book --narrator "Andy Serkis" --cover ~/Downloads/hobbit.jpg
 
 # Higher quality stereo for a full-cast production
-abk merge ./book --bitrate 128k --stereo -o ~/Audiobooks/book.m4b
+quire merge ./book --bitrate 128k --stereo -o ~/Audiobooks/book.m4b
 
 # Every book in a folder of rips
-for d in ~/Rips/*/; do abk merge "$d"; done
+for d in ~/Rips/*/; do quire merge "$d"; done
 ```
 
 ### The ffmpeg command
@@ -148,17 +148,17 @@ ffmpeg -hide_banner -nostdin -y -v error \
 
 `inputs.ffconcat` lists the tracks in order (quotes in names are escaped), and
 `chapters.ffmeta` holds one `[CHAPTER]` block per track in milliseconds. Both
-go in a temp folder. ffmpeg writes to a hidden `.<name>.m4b.abk-partial` file
+go in a temp folder. ffmpeg writes to a hidden `.<name>.m4b.quire-partial` file
 next to the output, which is renamed only on success.
 
 ## Coming later
 
 These commands are stubs for now:
 
-- `abk chapters <file.m4b>`: list, then edit, rename and merge chapters
-- `abk tag <file.m4b>`: view and edit metadata
-- `abk cover <file.m4b> <image>`: replace cover art
-- `abk split <file.m4b>`: split into one file per chapter
+- `quire chapters <file.m4b>`: list, then edit, rename and merge chapters
+- `quire tag <file.m4b>`: view and edit metadata
+- `quire cover <file.m4b> <image>`: replace cover art
+- `quire split <file.m4b>`: split into one file per chapter
 
 ## Development
 
@@ -171,7 +171,7 @@ Tests skip the ffmpeg-dependent cases when ffmpeg isn't installed. The repo
 pins Go with `mise.toml` (`mise install`).
 
 ```
-cmd/abk/            main package
+cmd/quire/          main package
 internal/cli/       Cobra commands
 internal/probe/     ffprobe JSON → tracks, chapters, tags
 internal/chapters/  ordering, chapter timing, ffmetadata output

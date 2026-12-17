@@ -28,10 +28,10 @@ those are missing. Chapter names come from the track titles.
 Tags written: title and album (from the album tag), artist and album artist
 (--author, else the artist tag), composer (--narrator), date (--year), genre
 "Audiobook", and the iTunes media type that marks the file as an audiobook.`,
-		Example: `  abk merge "~/Rips/The Hobbit"
-  abk merge ./book --narrator "Andy Serkis" --cover art.jpg
-  abk merge ./book --bitrate 96k --stereo --output ~/Audiobooks/book.m4b
-  abk merge ./book --dry-run`,
+		Example: `  quire merge "~/Rips/The Hobbit"
+  quire merge ./book --narrator "Andy Serkis" --cover art.jpg
+  quire merge ./book --bitrate 96k --stereo --output ~/Audiobooks/book.m4b
+  quire merge ./book --dry-run`,
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			o.Folder = args[0]

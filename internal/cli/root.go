@@ -1,4 +1,4 @@
-// Package cli defines abk's Cobra commands.
+// Package cli defines quire's Cobra commands.
 package cli
 
 import (
@@ -19,9 +19,9 @@ var Version = "dev"
 
 func newRoot() *cobra.Command {
 	root := &cobra.Command{
-		Use:           "abk",
+		Use:           "quire",
 		Short:         "Make and edit M4B audiobooks",
-		Long:          "abk turns folders of ripped audiobook tracks into chaptered M4B files.\nIt uses ffmpeg and ffprobe, which must be on your PATH.",
+		Long:          "quire turns folders of ripped audiobook tracks into chaptered M4B files.\nIt uses ffmpeg and ffprobe, which must be on your PATH.",
 		Version:       Version,
 		SilenceUsage:  true,
 		SilenceErrors: true,
@@ -38,7 +38,7 @@ func Execute() int {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	if err := newRoot().ExecuteContext(ctx); err != nil {
-		fmt.Fprintln(os.Stderr, "abk:", err)
+		fmt.Fprintln(os.Stderr, "quire:", err)
 		if errors.Is(ctx.Err(), context.Canceled) {
 			return 130
 		}
