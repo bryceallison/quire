@@ -33,25 +33,33 @@ Wrote /Users/me/Rips/Ender's Game.m4b
 
 ## Install
 
-You need `ffmpeg` and `ffprobe` on your `PATH`:
+### Homebrew (macOS and Linux)
 
 ```bash
-brew install ffmpeg
+brew install bryceallison/tap/quire
 ```
 
-Then install `quire` with Go 1.23 or later:
+This installs `ffmpeg` too. If Homebrew says the tap isn't trusted, trust just
+this formula and install again:
+
+```bash
+brew trust --formula bryceallison/tap/quire
+```
+
+Homebrew builds quire from source, which needs up-to-date Xcode Command Line
+Tools on macOS. If it says they're outdated, update them from Software Update
+in System Settings.
+
+### Go
+
+You need `ffmpeg` and `ffprobe` on your `PATH` (`brew install ffmpeg`), then
+Go 1.23 or later:
 
 ```bash
 go install github.com/bryceallison/quire/cmd/quire@latest
 ```
 
-A Homebrew tap is planned:
-
-```bash
-brew install bryceallison/tap/quire   # not published yet
-```
-
-To build from source:
+### From source
 
 ```bash
 git clone https://github.com/bryceallison/quire && cd quire
