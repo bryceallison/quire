@@ -148,8 +148,8 @@ ffmpeg -hide_banner -nostdin -y -v error \
 
 `inputs.ffconcat` lists the tracks in order (quotes in names are escaped), and
 `chapters.ffmeta` holds one `[CHAPTER]` block per track in milliseconds. Both
-go in a temp folder. ffmpeg writes to a hidden `.<name>.m4b.quire-partial` file
-next to the output, which is renamed only on success.
+go in a temp folder. ffmpeg writes to `<name>.m4b.quire-partial` next to the
+output, which is renamed only on success.
 
 ## Coming later
 

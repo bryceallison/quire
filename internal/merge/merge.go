@@ -269,10 +269,17 @@ func (p *Plan) WriteInputs() (Files, error) {
 	if err := mf.Close(); err != nil {
 		return f, err
 	}
-	// Encode next to the final file, then rename, so a failed or interrupted
-	// run never leaves a half-written .m4b under the real name.
-	f.TempOutput = filepath.Join(filepath.Dir(p.Output), "."+filepath.Base(p.Output)+".quire-partial")
+	f.TempOutput = tempOutputPath(p.Output)
 	return f, nil
+}
+
+// tempOutputPath is where ffmpeg writes before the rename to output. Encoding
+// next to the final file means a failed or interrupted run never leaves a
+// half-written .m4b under the real name. The name must not start with a dot:
+// iCloud Drive (and other sync tools) set the macOS hidden flag on dotfiles,
+// and that flag survives the rename.
+func tempOutputPath(output string) string {
+	return filepath.Join(filepath.Dir(output), filepath.Base(output)+".quire-partial")
 }
 
 // Execute encodes the plan. onProgress may be nil.
@@ -295,7 +302,11 @@ func (p *Plan) Execute(ctx context.Context, onProgress func(ffmpeg.Progress)) (e
 	if err := ffmpeg.Run(ctx, p.Args(f, onProgress != nil), onProgress); err != nil {
 		return err
 	}
-	return os.Rename(f.TempOutput, p.Output)
+	if err := os.Rename(f.TempOutput, p.Output); err != nil {
+		return err
+	}
+	// Belt and braces: make sure the finished book is visible in Finder.
+	return clearHidden(p.Output)
 }
 
 // Report is the result of checking the finished file against the plan.
