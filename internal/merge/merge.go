@@ -84,12 +84,13 @@ func MakePlan(ctx context.Context, o Options) (*Plan, error) {
 	p.Chapters = chapters.Build(p.Tracks)
 	p.Total = chapters.Total(p.Tracks)
 
-	first := p.Tracks[0]
 	album := mostCommon(p.Tracks, func(t probe.Track) string { return t.Album })
 	p.Title = firstNonEmpty(o.Title, album, filepath.Base(folder))
 	p.Author = firstNonEmpty(o.Author, mostCommon(p.Tracks, func(t probe.Track) string { return t.Artist }))
 	p.Narrator = o.Narrator
-	p.Year = firstNonEmpty(o.Year, yearOf(first.Date))
+	// Rips often tag the date on only some tracks (e.g. one disc), so take
+	// the most common year across all of them.
+	p.Year = firstNonEmpty(o.Year, mostCommon(p.Tracks, func(t probe.Track) string { return yearOf(t.Date) }))
 
 	switch {
 	case o.NoCover:
